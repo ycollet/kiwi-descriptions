@@ -429,11 +429,11 @@ EOF
     # Configure default GNOME Shell favorites.
     cat > /usr/share/glib-2.0/schemas/90-design-suite.gschema.override << 'EOF'
 [org.gnome.shell]
-favorite-apps=['org.mozilla.firefox.desktop', 'shotwell.desktop', 'gimp.desktop', 'darktable.desktop', 'krita.desktop', 'inkscape.desktop', 'penpot.desktop', 'blender.desktop', 'libreoffice-writer.desktop', 'scribus.desktop', 'kdenlive.desktop', 'nautilus.desktop', 'anaconda.desktop', 'list-design-tutorials.desktop']
+favorite-apps=['org.mozilla.firefox.desktop', 'org.gnome.Shotwell.desktop', 'gimp.desktop', 'org.darktable.darktable.desktop', 'org.kde.krita.desktop', 'org.inkscape.Inkscape.desktop', 'penpot.desktop', 'blender.desktop', 'libreoffice-writer.desktop', 'scribus.desktop', 'org.kde.kdenlive.desktop', 'org.gnome.Nautilus.desktop', 'anaconda.desktop', 'list-design-tutorials.desktop']
 EOF
 
     chmod 0644 \
-        /usr/share/glib-2.0/schemas/90-design-suite.gschema.override
+        /usr/share/glib-2.0/schemas/zz-design-suite.gschema.override
 
     # Validate schema definitions and overrides, then rebuild the cache.
     glib-compile-schemas --strict --dry-run \
