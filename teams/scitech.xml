@@ -79,7 +79,6 @@
 		<namedCollection name="rpm-development-tools"/>
 		<package name="langpacks-en"/>
 		<!-- Other C++ libraries not included in groups -->
-		<package name="blitz-devel"/>
 		<package name="armadillo-devel"/>
 		<!-- Misc related utilities -->
 		<package name="ddd"/>
