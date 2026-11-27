@@ -1,0 +1,244 @@
+<image>
+	<profiles>
+		<profile name="Audinux-Xfce-Live" description="Audinux Xfce audio workstation Live ISO">
+			<requires profile="Xfce-Live"/>
+		</profile>
+	</profiles>
+	<packages type="image" patternType="plusRecommended" profiles="Audinux-Xfce-Live">
+		<file name="prepare.zip" target="var/tmp/audinux-prepare.zip"/>
+		<namedCollection name="admin-tools"/>
+		<namedCollection name="input-methods"/>
+		<package name="langpacks-fr"/>
+		<package name="gnome-keyring-pam"/>
+		<package name="qemu-guest-agent"/>
+		<package name="kernel-tools"/>
+		<package name="memtest86+" arch="x86_64"/>
+		<package name="samba-dc"/>
+		<package name="wine" arch="x86_64"/>
+		<package name="python3"/>
+		<package name="NetworkManager"/>
+		<package name="ModemManager"/>
+		<package name="firewalld"/>
+
+		<!-- ALSA and PipeWire JACK -->
+		<package name="alsa-firmware"/>
+		<package name="alsa-tools"/>
+		<package name="alsa-utils"/>
+		<package name="alsamixergui"/>
+		<package name="alsa-plugins-usbstream"/>
+		<package name="alsa-plugins-samplerate"/>
+		<package name="alsa-plugins-upmix"/>
+		<package name="alsa-plugins-vdownmix"/>
+		<package name="a2jmidid"/>
+		<package name="libsndfile"/>
+		<package name="pipewire"/>
+		<package name="pipewire-jack-audio-connection-kit"/>
+		<package name="qjackctl"/>
+		<package name="jackctlmmc"/>
+		<package name="Carla-mao"/>
+		<package name="pavucontrol"/>
+
+		<!-- MIDI and synthesis -->
+		<package name="qsynth"/>
+		<package name="fluidsynth"/>
+		<package name="fluid-soundfont-gm"/>
+		<package name="timidity++"/>
+		<package name="qmidiarp"/>
+		<package name="vmpk"/>
+		<package name="mamba"/>
+		<package name="hydrogen"/>
+		<package name="hydrogen-drumkit-AVL-BlackPearl-2023"/>
+		<package name="bristol"/>
+		<package name="yoshimi"/>
+		<package name="zynaddsubfx"/>
+		<package name="swami"/>
+		<package name="synthv1"/>
+		<package name="samplv1"/>
+		<package name="drumkv1"/>
+		<package name="ams"/>
+		<package name="aeolus"/>
+		<package name="minicomputer"/>
+		<package name="phasex"/>
+		<package name="Rack-v2"/>
+		<package name="rack-v2-Befaco"/>
+		<package name="rack-v2-ESeries"/>
+		<package name="rack-v2-AudibleInstruments"/>
+		<package name="rack-v2-Fundamental"/>
+		<package name="BespokeSynth-weekly"/>
+		<package name="cardinal"/>
+		<package name="vst3-cardinal"/>
+
+		<!-- Guitar and recording -->
+		<package name="guitarix"/>
+		<package name="vst3-guitarix"/>
+		<package name="tuxguitar"/>
+		<package name="sooperlooper"/>
+		<package name="mod-gxpitchshifter"/>
+		<package name="mod-pitchshifter"/>
+		<package name="audacity"/>
+		<package name="ardour8"/>
+		<package name="seq24"/>
+		<package name="qtractor-mao"/>
+		<package name="non-mixer-xt"/>
+		<package name="raysession"/>
+		<package name="muse"/>
+		<package name="rosegarden4"/>
+		<package name="mixxx"/>
+		<package name="milkytracker"/>
+
+		<!-- Audio plugins -->
+		<package name="calf"/>
+		<package name="dssi"/>
+		<package name="ladspa"/>
+		<package name="helm"/>
+		<package name="DISTRHO-Ports"/>
+		<package name="6PM"/>
+		<package name="synthpod"/>
+		<package name="ladspa-calf-plugins"/>
+		<package name="ladspa-caps-plugins"/>
+		<package name="ladspa-amb-plugins"/>
+		<package name="ladspa-autotalent-plugins"/>
+		<package name="ladspa-blop-plugins"/>
+		<package name="ladspa-cmt-plugins"/>
+		<package name="ladspa-fil-plugins"/>
+		<package name="ladspa-mcp-plugins"/>
+		<package name="ladspa-rev-plugins"/>
+		<package name="ladspa-swh-plugins"/>
+		<package name="ladspa-tap-plugins"/>
+		<package name="ladspa-vco-plugins"/>
+		<package name="ladspa-vocoder"/>
+		<package name="ladspa-wasp"/>
+		<package name="lv2"/>
+		<package name="lv2-invada-plugins"/>
+		<package name="lv2-ll-plugins"/>
+		<package name="swh-lv2"/>
+		<package name="lv2-vocoder-plugins"/>
+		<package name="lv2-zynadd-plugins"/>
+		<package name="lv2dynparam"/>
+		<package name="lv2-abGate"/>
+		<package name="lv2-c++-tools"/>
+		<package name="lv2-samplv1"/>
+		<package name="lv2-synthv1"/>
+		<package name="lv2-drumkv1"/>
+		<package name="lv2-newtonator"/>
+		<package name="lv2-sorcer"/>
+		<package name="lv2-fabla"/>
+		<package name="lv2-artyfx-plugins"/>
+		<package name="lv2-EQ10Q-plugins"/>
+		<package name="lv2-linuxsampler-plugins"/>
+		<package name="lv2-mdaEPiano"/>
+		<package name="lv2-mdala-plugins"/>
+		<package name="orbit.lv2"/>
+		<package name="midi_matrix.lv2"/>
+		<package name="sherlock.lv2"/>
+		<package name="eteroj.lv2"/>
+		<package name="zam-plugins"/>
+		<package name="vopa-lv2"/>
+		<package name="tap-lv2"/>
+		<package name="sisco.lv2"/>
+		<package name="rkrlv2"/>
+		<package name="ams-lv2"/>
+		<package name="lv2-avw-plugins"/>
+		<package name="lv2-kn0ck0ut"/>
+		<package name="lv2-triceratops"/>
+		<package name="lv2-fomp-plugins"/>
+		<package name="lv2-avldrums-x42-plugin"/>
+		<package name="balance.lv2"/>
+		<package name="controlfilter.lv2"/>
+		<package name="darc.lv2"/>
+		<package name="dpl.lv2"/>
+		<package name="fat1.lv2"/>
+		<package name="fil4.lv2"/>
+		<package name="gmsynth.lv2"/>
+		<package name="ltc-tools"/>
+		<package name="matrixmixer.lv2"/>
+		<package name="mclk.lv2"/>
+		<package name="meters.lv2"/>
+		<package name="midifilter.lv2"/>
+		<package name="midigen.lv2"/>
+		<package name="midimap.lv2"/>
+		<package name="mixtri.lv2"/>
+		<package name="mtc.lv2"/>
+		<package name="mtc-tools"/>
+		<package name="nodelay.lv2"/>
+		<package name="onsettrigger.lv2"/>
+		<package name="phaserotate.lv2"/>
+		<package name="repitch.lv2"/>
+		<package name="spectra.lv2"/>
+		<package name="stepseq.lv2"/>
+		<package name="stereoroute.lv2"/>
+		<package name="testsignal.lv2"/>
+		<package name="tuna.lv2"/>
+		<package name="xfade.lv2"/>
+		<package name="zconvo.lv2"/>
+		<package name="drmr"/>
+		<package name="drumlabooh"/>
+		<package name="drumrox"/>
+		<package name="nekobee-dssi"/>
+		<package name="whysynth-dssi"/>
+		<package name="xsynth-dssi"/>
+		<package name="hexter-dssi"/>
+		<package name="fluidsynth-dssi"/>
+		<package name="vst3-surge-xt"/>
+
+		<!-- Zita tools -->
+		<package name="zita-at1"/>
+		<package name="zita-rev1"/>
+		<package name="zita-ajbridge"/>
+		<package name="zita-alsa-pcmi"/>
+		<package name="zita-convolver"/>
+		<package name="zita-lrx"/>
+		<package name="zita-njbridge"/>
+		<package name="zita-resampler"/>
+
+		<!-- Writing, publishing, and audio utilities -->
+		<package name="vim"/>
+		<package name="nano"/>
+		<package name="musescore"/>
+		<package name="lilypond"/>
+		<package name="jamin"/>
+		<package name="lash"/>
+		<package name="jack_capture"/>
+		<package name="jaaa"/>
+		<package name="jmeters"/>
+		<package name="qastools"/>
+		<package name="arpage"/>
+		<package name="realTimeConfigQuickScan"/>
+		<package name="japa"/>
+		<package name="radium-compressor"/>
+		<package name="solfege"/>
+		<package name="linuxsampler"/>
+		<package name="libgig"/>
+		<package name="qsampler"/>
+		<package name="projectM-jack"/>
+		<package name="projectM-pulseaudio"/>
+		<package name="protrekkr"/>
+		<package name="oxefmsynth"/>
+		<package name="stretchplayer"/>
+		<package name="sfarkxtc"/>
+		<package name="lenmus"/>
+		<package name="grandorgue"/>
+		<package name="picoloop"/>
+		<package name="jm2cv"/>
+		<package name="rakarrack-plus"/>
+		<package name="chuck"/>
+		<package name="miniaudicle"/>
+		<package name="supercollider"/>
+		<package name="supercollider-sc3-plugins"/>
+		<package name="supercollider-vim"/>
+		<package name="lmms-mao-weekly"/>
+		<package name="faust"/>
+		<package name="faust-tools"/>
+		<package name="faustworks"/>
+		<package name="fedora-jam-backgrounds"/>
+		<package name="screen"/>
+		<package name="multimedia-menus"/>
+		<package name="xterm"/>
+		<package name="emacs"/>
+		<package name="firefox"/>
+		<package name="thunderbird"/>
+
+		<!-- Conflicts with linuxsampler. -->
+		<ignore name="nilfs-utils"/>
+	</packages>
+</image>

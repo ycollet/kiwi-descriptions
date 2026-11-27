@@ -26,6 +26,67 @@ Set up your development environment and run the image build (substitute `<image_
 []$ sudo ./kiwi-build --kiwi-file=Fedora.kiwi --image-type=<image_type> --image-profile=<image_profile> --output-dir ./outdir
 ```
 
+## Audinux live media
+
+`Audinux.kiwi` builds an x86_64 Fedora 45 Xfce live/install ISO using the
+Audinux COPR, RPM Fusion free/nonfree release and stable update repositories,
+and Fedora's OpenH264 repository. It uses released Fedora repositories directly;
+no `repositories/core.xml` symlink is needed. The standard `Fedora.kiwi`
+profiles are unchanged.
+
+On an x86_64 Fedora Linux build host (or VM), put `prepare.zip` beside
+`Audinux.kiwi`, then run:
+
+```bash
+sudo dnf install kiwi kiwi-systemdeps distribution-gpg-keys
+sudo ./kiwi-build \
+    --kiwi-file=Audinux.kiwi \
+    --image-type=iso \
+    --image-profile=Audinux-Xfce-Live \
+    --output-dir=./outdir
+```
+
+Without `--image-release`, the resulting ISO is in `outdir-build/`.
+Write it to a USB stick with Fedora Media Writer. Building the ISO requires
+Linux; macOS cannot perform the chroot, mount, and image-creation steps.
+
+The package selection in `teams/audinux.xml` is adapted from
+`fedora-44-live-jam-xfce.ks`. Fedora's maintained components supply the boot
+packages, installer, desktop groups, and live-session services instead of the
+Kickstart's old SysV scripts. Audinux-specific files are in the
+`Audinux-Xfce-Live/` profile overlay.
+
+The archive must contain:
+
+```text
+prepare/audinux/SoundFonts/...
+prepare/audinux/GuitarPro/...
+prepare/audinux/MuseScore/...
+prepare/audinux/Images/skulls.jpg
+```
+
+The three content directories are copied into `/etc/skel`, so both the live
+account and newly created installed users receive them, including hidden files.
+The wallpaper is installed system-wide and selected at the first Xfce login.
+The ZIP is removed from the image after import; its original copy is unchanged.
+Only include archive content you are entitled to redistribute.
+
+The image uses French language/keyboard settings, the Paris timezone, PipeWire
+JACK, realtime audio limits, and `threadirqs preempt=full` on the live and
+installed systems. The standard passwordless Fedora live account is `liveuser`,
+not `audinux`; it gets audio-group membership and application desktop shortcuts.
+Installed administrators in `wheel` also receive the audio limits.
+NetworkManager, ModemManager, and the firewall are enabled, mDNS is allowed,
+and SSH server autostart is disabled when installed.
+
+Unlike the old Kickstart, this configuration retains SELinux and CPU security
+mitigations, does not embed a root password, and does not enable RPM Fusion
+updates-testing. Disk wiping/partitioning directives are not carried over:
+Anaconda asks where to install when launched from the live session.
+Repositories added for Audinux remain available in the image with package
+signature checking enabled. Review the COPR signing key before trusting it.
+Builds fail rather than silently omit unavailable packages or archive content.
+
 ## CI information
 
 This project is tested using the [Software Factory Zuul CI instance](https://fedora.softwarefactory-project.io/zuul/project/pagure.io/fedora-kiwi-descriptions)

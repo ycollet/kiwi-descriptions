@@ -1,0 +1,32 @@
+<image>
+	<repository type="rpm-md" alias="CoprAudinux" imageinclude="true" package_gpgcheck="true">
+		<source path="https://copr-be.cloud.fedoraproject.org/results/ycollet/audinux/fedora-$releasever-$basearch/">
+			<signing key="https://copr-be.cloud.fedoraproject.org/results/ycollet/audinux/pubkey.gpg"/>
+		</source>
+	</repository>
+	<repository type="rpm-md" alias="rpmfusion-free" imageinclude="true" package_gpgcheck="true">
+		<source path="https://download1.rpmfusion.org/free/fedora/releases/$releasever/Everything/$basearch/os/">
+			<signing key="file:///usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-free-fedora-$releasever"/>
+		</source>
+	</repository>
+	<repository type="rpm-md" alias="rpmfusion-free-updates" imageinclude="true" package_gpgcheck="true">
+		<source path="https://download1.rpmfusion.org/free/fedora/updates/$releasever/$basearch/">
+			<signing key="file:///usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-free-fedora-$releasever"/>
+		</source>
+	</repository>
+	<repository type="rpm-md" alias="rpmfusion-nonfree" imageinclude="true" package_gpgcheck="true">
+		<source path="https://download1.rpmfusion.org/nonfree/fedora/releases/$releasever/Everything/$basearch/os/">
+			<signing key="file:///usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-nonfree-fedora-$releasever"/>
+		</source>
+	</repository>
+	<repository type="rpm-md" alias="rpmfusion-nonfree-updates" imageinclude="true" package_gpgcheck="true">
+		<source path="https://download1.rpmfusion.org/nonfree/fedora/updates/$releasever/$basearch/">
+			<signing key="file:///usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-nonfree-fedora-$releasever"/>
+		</source>
+	</repository>
+	<repository type="rpm-md" alias="openh264" sourcetype="metalink" imageinclude="true" package_gpgcheck="true">
+		<source path="https://mirrors.fedoraproject.org/metalink?repo=fedora-cisco-openh264-$releasever&amp;arch=$basearch">
+			<signing key="file:///usr/share/distribution-gpg-keys/fedora/RPM-GPG-KEY-fedora-$releasever-primary"/>
+		</source>
+	</repository>
+</image>

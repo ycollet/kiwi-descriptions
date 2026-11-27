@@ -310,6 +310,11 @@ if [[ "$kiwi_profiles" == *"Container"* ]] || [[ "$kiwi_profiles" == *"FEX"* ]];
 	fi
 fi
 
+if [[ "$kiwi_profiles" == *"Audinux-Xfce-Live"* ]]; then
+	bash /usr/libexec/audinux-config.sh
+	rm -f /usr/libexec/audinux-config.sh /usr/libexec/audinux-prepare-home.py
+fi
+
 if [[ "$kiwi_profiles" == *"Jam"* ]]; then
 # Override boot configuration in Anaconda to enable threaded IRQs
 cat > /usr/share/anaconda/post-scripts/85-jam-threadirqs.ks << THREADIRQS_EOF

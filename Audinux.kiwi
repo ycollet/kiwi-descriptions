@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<image schemaversion="7.4" name="Audinux">
+	<description type="system">
+		<author>Audinux Contributors</author>
+		<contact>https://copr.fedorainfracloud.org/coprs/ycollet/audinux/</contact>
+		<specification>Audinux Fedora Xfce audio workstation</specification>
+	</description>
+	<preferences>
+		<version>45</version>
+		<packagemanager>dnf5</packagemanager>
+		<locale>fr_FR</locale>
+		<keytable>fr-latin9</keytable>
+		<timezone>Europe/Paris</timezone>
+		<release-version>45</release-version>
+		<rpm-check-signatures>true</rpm-check-signatures>
+	</preferences>
+	<!-- The first matching type overrides LiveInstall's generic ISO settings. -->
+	<preferences profiles="Audinux-Xfce-Live" arch="x86_64">
+		<type image="iso"
+			publisher="Audinux" volid="Audinux-Xfce-Live-45" application_id="Audinux-Xfce-Live-45"
+			primary="true" flags="dmsquash" filesystem="erofs" erofscompression="lzma,level=6" mediacheck="true"
+			firmware="uefi" efiparttable="gpt" efifatimagesize="30"
+			kernelcmdline="quiet rhgb threadirqs preempt=full"
+			fscreateoptions="-Efragments -C 1048576"
+			>
+			<bootloader name="grub2" grub_template="grub-x86.cfg.iso-template" console="console" timeout="10"/>
+		</type>
+	</preferences>
+	<include from="this://./repositories/core-nonrawhide.xml"/>
+	<include from="this://./repositories/audinux.xml"/>
+	<include from="this://./components/common.xml"/>
+	<include from="this://./components/boot.xml"/>
+	<include from="this://./components/desktops/common.xml"/>
+	<include from="this://./components/desktops/xfce.xml"/>
+	<include from="this://./components/liveinstall.xml"/>
+	<include from="this://./teams/xfce.xml"/>
+	<include from="this://./teams/audinux.xml"/>
+	<packages type="bootstrap">
+		<package name="filesystem"/>
+	</packages>
+</image>
