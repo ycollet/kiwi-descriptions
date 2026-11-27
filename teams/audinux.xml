@@ -12,6 +12,7 @@
 		<package name="gnome-keyring-pam"/>
 		<package name="qemu-guest-agent"/>
 		<package name="kernel-tools"/>
+		<package name="kernel-rt-mao" arch="x86_64"/>
 		<package name="memtest86+" arch="x86_64"/>
 		<package name="samba-dc"/>
 		<package name="wine" arch="x86_64"/>

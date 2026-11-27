@@ -1,0 +1,52 @@
+# Audinux uses explicit kernel paths: KIWI's automatic kernel choice may be RT.
+
+set default="0"
+
+if [ "$$grub_platform" == "efi" ]; then
+	function load_video {
+		insmod efi_gop
+		insmod efi_uga
+		insmod video_bochs
+		insmod video_cirrus
+		insmod all_video
+	}
+	set basicgfx="nomodeset"
+else
+	function load_video {
+		insmod all_video
+	}
+	set basicgfx="nomodeset vga=791"
+fi
+
+load_video
+set gfxpayload=keep
+insmod gzio
+insmod part_gpt
+insmod ext2
+
+terminal_input console
+terminal_output ${terminal_output}
+
+set timeout=${boot_timeout}
+set timeout_style=${boot_timeout_style}
+
+search ${search_params}
+
+menuentry "Start ${title} - standard kernel" --class fedora --class gnu-linux --class gnu --class os {
+	linux ($$root)${bootpath}/linux-standard ${boot_options} preempt=full
+	initrd ($$root)${bootpath}/initrd-standard
+}
+menuentry "Start ${title} - real-time kernel (Secure Boot off)" --class fedora --class gnu-linux --class gnu --class os {
+	linux ($$root)${bootpath}/linux-rt ${boot_options}
+	initrd ($$root)${bootpath}/initrd-rt
+}
+menuentry "Test this media & start ${title} - standard kernel" --class fedora --class gnu-linux --class gnu --class os {
+	linux ($$root)${bootpath}/linux-standard ${boot_options} preempt=full rd.live.check
+	initrd ($$root)${bootpath}/initrd-standard
+}
+submenu "Troubleshooting -->" {
+	menuentry "Start ${title} in basic graphics mode - standard kernel" --class fedora --class gnu-linux --class gnu --class os {
+		linux ($$root)${bootpath}/linux-standard ${boot_options} preempt=full $${basicgfx}
+		initrd ($$root)${bootpath}/initrd-standard
+	}
+}

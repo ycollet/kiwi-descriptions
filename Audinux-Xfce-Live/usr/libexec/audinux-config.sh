@@ -92,6 +92,8 @@ EOF
 mkdir -p /usr/share/anaconda/post-scripts
 cat > /usr/share/anaconda/post-scripts/85-audinux-audio.ks <<'EOF'
 %post --erroronfail
-grubby --update-kernel=ALL --args="threadirqs preempt=full"
+bash /usr/libexec/audinux-kernels.sh installed
 %end
 EOF
+
+bash /usr/libexec/audinux-kernels.sh live

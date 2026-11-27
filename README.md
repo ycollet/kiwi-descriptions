@@ -72,8 +72,23 @@ The ZIP is removed from the image after import; its original copy is unchanged.
 Only include archive content you are entitled to redistribute.
 
 The image uses French language/keyboard settings, the Paris timezone, PipeWire
-JACK, realtime audio limits, and `threadirqs preempt=full` on the live and
-installed systems. The standard passwordless Fedora live account is `liveuser`,
+JACK, and realtime audio limits. It includes both Fedora's standard kernel and
+Audinux's `kernel-rt-mao`. The live USB's GRUB menu offers both kernels and
+defaults to the standard one. Each has its own generic live initramfs and
+matching modules in the live filesystem. Media-check and basic-graphics entries
+use the standard kernel. `threadirqs` is used for both kernels; `preempt=full`
+is added only for the standard kernel.
+
+The RT kernel is not signed for Secure Boot: disable Secure Boot to select it,
+both from the live USB and after installation. RPM package signature verification
+is separate and remains enabled. The installed system's Anaconda post-script
+rebuilds non-live initramfs images and registers both kernels with
+`kernel-install`, retaining the standard kernel as the default. Select the RT
+entry in Fedora's GRUB menu when needed (press Escape during boot if hidden).
+Future Audinux RT kernel updates use the package's own `kernel-install` scripts.
+Building the extra live initramfs images takes additional time and disk space.
+
+The standard passwordless Fedora live account is `liveuser`,
 not `audinux`; it gets audio-group membership and application desktop shortcuts.
 Installed administrators in `wheel` also receive the audio limits.
 NetworkManager, ModemManager, and the firewall are enabled, mDNS is allowed,

@@ -21,10 +21,11 @@
 			publisher="Audinux" volid="Audinux-Xfce-Live-45" application_id="Audinux-Xfce-Live-45"
 			primary="true" flags="dmsquash" filesystem="erofs" erofscompression="lzma,level=6" mediacheck="true"
 			firmware="uefi" efiparttable="gpt" efifatimagesize="30"
-			kernelcmdline="quiet rhgb threadirqs preempt=full"
+			kernelcmdline="quiet rhgb threadirqs"
+			editbootconfig="audinux-editbootconfig.sh"
 			fscreateoptions="-Efragments -C 1048576"
 			>
-			<bootloader name="grub2" grub_template="grub-x86.cfg.iso-template" console="console" timeout="10"/>
+			<bootloader name="grub2" grub_template="grub-audinux.cfg.iso-template" console="console" timeout="10"/>
 		</type>
 	</preferences>
 	<include from="this://./repositories/core-nonrawhide.xml"/>
