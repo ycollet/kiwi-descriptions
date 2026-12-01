@@ -1,9 +1,13 @@
 <image>
 	<profiles>
 		<profile name="Audinux-Xfce-Live" description="Audinux Xfce audio workstation Live ISO">
-			<requires profile="Xfce-Live"/>
+			<requires profile="Xfce-Desktop"/>
+			<requires profile="LiveInstallCommon"/>
 		</profile>
 	</profiles>
+	<packages type="bootstrap" patternType="plusRecommended" profiles="Audinux-Xfce-Live">
+		<package name="fedora-release-xfce"/>
+	</packages>
 	<packages type="image" patternType="plusRecommended" profiles="Audinux-Xfce-Live">
 		<file name="prepare.zip" target="var/tmp/audinux-prepare.zip"/>
 		<namedCollection name="admin-tools"/>

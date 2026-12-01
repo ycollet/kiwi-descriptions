@@ -1,6 +1,9 @@
 <image>
 	<profiles>
 		<profile name="LiveInstall" description="Live Install ISO">
+			<requires profile="LiveInstallCommon"/>
+		</profile>
+		<profile name="LiveInstallCommon" description="Shared live installer packages">
 			<requires profile="BaseCommon"/>
 			<requires profile="BootCoreLive"/>
 		</profile>
@@ -45,7 +48,7 @@
 			<bootloader name="grub2" grub_template="grub-ppc.cfg.iso-template" console="console" timeout="10"/>
 		</type>
 	</preferences>
-	<packages type="iso" patternType="plusRecommended" profiles="LiveInstall">
+	<packages type="iso" patternType="plusRecommended" profiles="LiveInstallCommon">
 		<!-- Filter out unwanted EFI files from the embedded ESP, see rhbz#2358785 -->
 		<file name="iso-esp-excludes.yaml" target="image/exclude_files_efifatimage.yaml"/>
 		<!-- The point of a live image is to install -->

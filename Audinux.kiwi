@@ -15,7 +15,6 @@
 		<release-version>45</release-version>
 		<rpm-check-signatures>true</rpm-check-signatures>
 	</preferences>
-	<!-- The first matching type overrides LiveInstall's generic ISO settings. -->
 	<preferences profiles="Audinux-Xfce-Live" arch="x86_64">
 		<type image="iso"
 			publisher="Audinux" volid="Audinux-Xfce-Live-45" application_id="Audinux-Xfce-Live-45"
@@ -35,7 +34,6 @@
 	<include from="this://./components/desktops/common.xml"/>
 	<include from="this://./components/desktops/xfce.xml"/>
 	<include from="this://./components/liveinstall.xml"/>
-	<include from="this://./teams/xfce.xml"/>
 	<include from="this://./teams/audinux.xml"/>
 	<packages type="bootstrap">
 		<package name="filesystem"/>
