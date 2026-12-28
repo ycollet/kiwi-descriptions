@@ -10,7 +10,6 @@
 	</packages>
 	<packages type="image" patternType="plusRecommended" profiles="Audinux-Xfce-Live">
 		<file name="prepare.zip" target="var/tmp/audinux-prepare.zip"/>
-		<namedCollection name="admin-tools"/>
 		<namedCollection name="input-methods"/>
 		<package name="langpacks-fr"/>
 		<package name="gnome-keyring-pam"/>
@@ -24,6 +23,7 @@
 		<package name="NetworkManager"/>
 		<package name="ModemManager"/>
 		<package name="firewalld"/>
+		<package name="policycoreutils"/>
 
 		<!-- ALSA and PipeWire JACK -->
 		<package name="alsa-firmware"/>
@@ -72,6 +72,7 @@
 		<package name="BespokeSynth-weekly"/>
 		<package name="cardinal"/>
 		<package name="vst3-cardinal"/>
+		<package name="rasgo-modular"/>
 
 		<!-- Guitar and recording -->
 		<package name="guitarix"/>
@@ -79,9 +80,8 @@
 		<package name="tuxguitar"/>
 		<package name="sooperlooper"/>
 		<package name="mod-gxpitchshifter"/>
-		<package name="mod-pitchshifter"/>
 		<package name="audacity"/>
-		<package name="ardour8"/>
+		<package name="ardour9"/>
 		<package name="seq24"/>
 		<package name="qtractor-mao"/>
 		<package name="non-mixer-xt"/>
@@ -185,6 +185,7 @@
 		<package name="hexter-dssi"/>
 		<package name="fluidsynth-dssi"/>
 		<package name="vst3-surge-xt"/>
+		<package name="mod-gsynth-plugins"/>
 
 		<!-- Zita tools -->
 		<package name="zita-at1"/>
@@ -216,7 +217,7 @@
 		<package name="libgig"/>
 		<package name="qsampler"/>
 		<package name="projectM-jack"/>
-		<package name="projectM-pulseaudio"/>
+		<package name="projectM-sdl-mao"/>
 		<package name="protrekkr"/>
 		<package name="oxefmsynth"/>
 		<package name="stretchplayer"/>
